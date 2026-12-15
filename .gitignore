@@ -1,0 +1,52 @@
+# Disk images & WIM/ESD
+*.iso
+*.wim
+*.esd
+*.vhd
+*.vhdx
+*.img
+
+# Installers, packages & archives
+*.exe
+*.msi
+*.msix
+*.appx
+*.appxbundle
+*.cab
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.xz
+
+# Binary drivers, libraries & registry hives
+*.sys
+*.cat
+*.dll
+*.inf
+*.ocx
+*.cpl
+*.drv
+*.bin
+*.dat
+*.hiv
+
+# Logs, temporary build artifacts & staging directories
+*.log
+*.tmp
+*.bak
+mount/
+temp/
+scratch/
+cabs/
+build/
+staging_software/
+backup/
+
+# OS & IDE noise
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
