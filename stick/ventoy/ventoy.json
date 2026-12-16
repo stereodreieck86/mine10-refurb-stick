@@ -1,0 +1,6 @@
+{
+    "control": [
+        { "VTOY_DEFAULT_IMAGE": "/Mine10_x64.iso" },
+        { "VTOY_MENU_TIMEOUT": "3" }
+    ]
+}
