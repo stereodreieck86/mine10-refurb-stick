@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
     Prüft (und ergänzt optional) das Software-Paket in Software_Fuer_Kaeufer auf dem USB-Stick
-    und stellt den exakten 1:1-Abgleich (31/31) mit LIESMICH_PROGRAMME_ERKLAERT.txt sicher.
+    und stellt den exakten 1:1-Abgleich (37/37) mit LIESMICH_PROGRAMME_ERKLAERT.txt sicher.
 
 .EXAMPLE
     .\Verify-StickSoftware.ps1 -StickRoot G:\
@@ -65,11 +65,65 @@ $expectedFiles = @(
     @{ RelPath = "09_Packprogramm_Sicherheit\Everything-1.4.1.1026.x64-Setup.exe"; Size = 1913064; Type = "MZ" },
     @{ RelPath = "09_Packprogramm_Sicherheit\KeePassXC-2.8.0-x64.msi"; Size = 69419008; Type = "OLE" },
     @{ RelPath = "10_Lokale_KI\gpt4all-installer-win64.exe"; Size = 318116056; Type = "MZ" },
-    @{ RelPath = "10_Lokale_KI\koboldcpp_x64.exe"; Size = 660626255; Type = "MZ" }
+    @{ RelPath = "10_Lokale_KI\koboldcpp_x64.exe"; Size = 660626255; Type = "MZ" },
+    @{
+        RelPath = "11_Profi_Datenschutz_Hardening\01_Dateiendungen_Haerten.cmd"
+        Size = 1114
+        Type = "TEXT"
+        Sha256 = "A8C6805B779CF0BE7EBA4F72E78BBFC1588B4C14044B65264B4CCFC291C034D1"
+    },
+    @{
+        RelPath = "11_Profi_Datenschutz_Hardening\01_Undo_Dateiendungen.cmd"
+        Size = 796
+        Type = "TEXT"
+        Sha256 = "84486E7E56924664A1D471674D1A3EF083676A25081DC604E81FFF35B8010C7E"
+    },
+    @{
+        RelPath = "11_Profi_Datenschutz_Hardening\02_Defender_Profi_Modus.ps1"
+        Size = 4774
+        Type = "TEXT"
+        Sha256 = "3A41C3D16AB383ED83581894F7B7B75AA166280AFDD200284419715026799F2C"
+    },
+    @{
+        RelPath = "11_Profi_Datenschutz_Hardening\02_Undo_Defender_Standard.ps1"
+        Size = 2066
+        Type = "TEXT"
+        Sha256 = "F96F11A100FC5ED81D981370D72D589CE70E119105F23A90918C5EA674C2D2BB"
+    },
+    @{
+        RelPath = "11_Profi_Datenschutz_Hardening\simplewall-3.9.2.1-setup.exe"
+        Size = 1039885
+        Type = "MZ"
+        Sha256 = "9824DE2118040BA18D0FC3098E93AAF3EA483FEFF9367D1DAE09A27C40E65CF6"
+        Url = "https://github.com/henrypp/simplewall/releases/download/v.3.9.2.1/simplewall-3.9.2.1-setup.exe"
+    },
+    @{
+        RelPath = "11_Profi_Datenschutz_Hardening\uBlock0_1.77.4.firefox.signed.xpi"
+        Size = 6414243
+        Type = "PK"
+        Sha256 = "5FFD52B863D5A02A639423E90252F7A7F8866C5599E360970F4D1F69DFC4B74A"
+        Url = "https://github.com/gorhill/uBlock/releases/download/1.77.4/uBlock0_1.77.4.firefox.signed.xpi"
+    }
 )
 
 function Test-BinaryMagic {
     param([string]$FilePath, [string]$ExpectedType)
+    if ($ExpectedType -eq "TEXT") {
+        $bytes = [System.IO.File]::ReadAllBytes($FilePath)
+        if ($bytes.Length -eq 0) { return $false }
+        if ($bytes -contains 0) { return $false }
+        try {
+            $utf8Strict = New-Object System.Text.UTF8Encoding($false, $true)
+            $offset = 0
+            if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) {
+                $offset = 3
+            }
+            $text = $utf8Strict.GetString($bytes, $offset, $bytes.Length - $offset)
+            return (-not [string]::IsNullOrWhiteSpace($text))
+        } catch {
+            return $false
+        }
+    }
     $fs = [System.IO.File]::OpenRead($FilePath)
     try {
         $buf = New-Object byte[] 4

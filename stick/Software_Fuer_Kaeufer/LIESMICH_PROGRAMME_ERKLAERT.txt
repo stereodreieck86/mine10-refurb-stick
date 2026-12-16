@@ -336,6 +336,62 @@ EMPFOHLENE GRUNDAUSSTATTUNG (Das braucht fast jeder):
   HINWEIS: Für fortgeschrittene Interessierte. Extrem schlank und ohne Cloud.
 
 
+-------------------------------------------------------------------------------
+11_Profi_Datenschutz_Hardening (Optionale Profi-Werkzeuge & System-Härtung)
+-------------------------------------------------------------------------------
+WICHTIGER HINWEIS:
+Nur für erfahrene Nutzer / Datenschutz-Profis – im Normalbetrieb schützt dich bereits
+der eingebaute Windows Defender.
+
+[Datei: simplewall-3.9.2.1-setup.exe]
+- Was ist das?
+  Eine extrem schlanke Open-Source-Firewall (Windows Filtering Platform) für ausgehende Verbindungen.
+- Was kann man damit machen?
+  Jede einzelne Anwendung explizit freigeben oder blockieren, bevor sie eine Internetverbindung aufbaut.
+- Wieso ist das wichtig / für wen gedacht?
+  Nur für erfahrene Nutzer / Datenschutz-Profis – erfordert manuelle Freigabe neuer Programme beim ersten Start.
+
+[Datei: uBlock0_1.77.4.firefox.signed.xpi]
+- Was ist das?
+  Der bekannte, offizielle und signierte Werbe- und Tracker-Blocker uBlock Origin für Firefox/LibreWolf.
+- Was kann man damit machen?
+  Offline installieren (Datei einfach per Drag & Drop in das offene Firefox-Fenster ziehen oder über Add-ons laden).
+- Wieso ist das wichtig / für wen gedacht?
+  Blockiert Werbung, Tracker und bösartige Domains sofort nach der Browser-Einrichtung.
+
+[Datei: 01_Dateiendungen_Haerten.cmd]
+- Was ist das?
+  Härtungs-Skript (als Administrator ausführen), das gefährliche Skript-Endungen (.vbs, .vbe, .js, .jse, .wsf, .wsh, .hta) mit notepad.exe verknüpft.
+- Was kann man damit machen?
+  Verhindert, dass versehentlich per Doppelklick gestartete Skript-Anhänge über den Windows Script Host ausgeführt werden.
+- Wieso ist das wichtig / für wen gedacht?
+  Nur für erfahrene Nutzer / Datenschutz-Profis – zum Zurücksetzen liegt 01_Undo_Dateiendungen.cmd direkt daneben.
+
+[Datei: 01_Undo_Dateiendungen.cmd]
+- Was ist das?
+  Gegenstück (Undo-Skript) zu 01_Dateiendungen_Haerten.cmd.
+- Was kann man damit machen?
+  Stellt per Rechtsklick -> "Als Administrator ausführen" die Windows-Standardverknüpfungen für .vbs, .vbe, .js, .jse, .wsf, .wsh und .hta wieder her.
+- Wieso ist das wichtig / für wen gedacht?
+  Falls Programme oder eigene Skripte wieder direkt per Doppelklick über WScript/mshta starten sollen.
+
+[Datei: 02_Defender_Profi_Modus.ps1]
+- Was ist das?
+  Interaktives PowerShell-Skript für Profis (Option A: Defender lokal ohne Cloud/Uploads; Option B: Defender komplett aus).
+- Was kann man damit machen?
+  Zwischen rein lokalem Defender (SpynetReporting=0, SubmitSamplesConsent=2) und kompletter Deaktivierung (Start=4 + DisableAntiSpyware=1) wählen.
+- Wieso ist das wichtig / für wen gedacht?
+  Nur für erfahrene Nutzer / Datenschutz-Profis – im Normalbetrieb schützt dich bereits der eingebaute Windows Defender.
+
+[Datei: 02_Undo_Defender_Standard.ps1]
+- Was ist das?
+  Wiederherstellungs-Skript (Undo) für den Windows Defender.
+- Was kann man damit machen?
+  Entfernt die Defender-Einschränkungen aus 02_Defender_Profi_Modus.ps1 und aktiviert wieder den vollen Standard-Schutz.
+- Wieso ist das wichtig / für wen gedacht?
+  Bringt das System jederzeit sauber zurück in den alltagstauglichen Standardzustand.
+
+
 ===============================================================================
 Viel Freude mit Ihrem frisch eingerichteten Laptop!
 ===============================================================================
