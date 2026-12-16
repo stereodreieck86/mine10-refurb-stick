@@ -1,8 +1,9 @@
-<#
+﻿<#
 .SYNOPSIS
-    Wendet Offline-Hardening, Datenschutz-Policies, Defender-Zero-Ping-Einstellungen
-    und Performance-Optimierungen auf ein gemountetes Mine10/Windows-10-Image an und
-    platziert SetupComplete.cmd im $OEM$-Verzeichnis des ISO-Builds.
+    Wendet alltagstaugliches Offline-Hardening auf ein gemountetes Mine10/Windows-10-Image an:
+    - Windows Defender & automatische Windows Updates bleiben aktiv
+    - Microsoft Edge & EdgeUpdate werden offline und in SetupComplete.cmd entfernt (WebView2 bleibt)
+    - Telemetrie-, Cortana-/WebSearch-, Hintergrund-App- und Hibernation-Optimierungen bleiben aktiv
 
 .EXAMPLE
     .\Apply-Mine10OfflineHardening.ps1 -MountDir D:\Temp_Mine10\mount -BuildDir D:\Temp_Mine10\build
@@ -13,12 +14,17 @@
 param(
     [string]$MountDir = "D:\Temp_Mine10\mount",
     [string]$BuildDir = "",
-    [string]$SetupCompleteSource = (Join-Path (Split-Path -Path $PSScriptRoot -Parent) "iso\sources\`$OEM`$\`$`$\Setup\Scripts\SetupComplete.cmd"),
+    [string]$SetupCompleteSource = "",
     [switch]$VerifyOnly
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+
+if (-not $SetupCompleteSource) {
+    $repoRoot = Split-Path -Path $PSScriptRoot -Parent
+    $SetupCompleteSource = Join-Path $repoRoot 'iso\sources\$OEM$\$$\Setup\Scripts\SetupComplete.cmd'
+}
 
 function Set-OfflineDword {
     param(
@@ -32,6 +38,19 @@ function Set-OfflineDword {
     New-ItemProperty -Path $RegPath -Name $Name -Value $Value -PropertyType DWord -Force | Out-Null
 }
 
+function Remove-OfflineValue {
+    param(
+        [string]$RegPath,
+        [string]$Name
+    )
+    if (Test-Path $RegPath) {
+        $props = Get-ItemProperty -Path $RegPath -ErrorAction SilentlyContinue
+        if ($props -and ($props.PSObject.Properties.Name -contains $Name)) {
+            Remove-ItemProperty -Path $RegPath -Name $Name -Force
+        }
+    }
+}
+
 if ($VerifyOnly) {
     if (-not (Test-Path $SetupCompleteSource)) {
         throw "SetupComplete.cmd nicht gefunden: $SetupCompleteSource"
@@ -39,18 +58,34 @@ if ($VerifyOnly) {
     $cmdText = Get-Content -Path $SetupCompleteSource -Raw
     $requiredPatterns = @(
         "DoNotUpdateToEdgeWithChromium",
-        "SpynetReporting",
-        "SubmitSamplesConsent",
-        "DisableAntiSpyware",
+        "UpdateDefault",
         "powercfg -h off",
-        "sc config WSearch start= disabled"
+        "sc config WSearch start= disabled",
+        "sc delete edgeupdate",
+        "sc delete edgeupdatem",
+        'rd /s /q "%ProgramFiles(x86)%\Microsoft\Edge"',
+        'rd /s /q "%ProgramFiles(x86)%\Microsoft\EdgeCore"',
+        'rd /s /q "%ProgramFiles(x86)%\Microsoft\EdgeUpdate"'
     )
     foreach ($pat in $requiredPatterns) {
         if ($cmdText -notmatch [regex]::Escape($pat)) {
             throw "Erwarteter Eintrag fehlt in SetupComplete.cmd: $pat"
         }
     }
-    Write-Host "PASS: SetupComplete.cmd und Offline-Hardening-Spezifikation verifiziert." -ForegroundColor Green
+    $forbiddenPatterns = @(
+        'reg\s+add[^\r\n]*DisableAntiSpyware',
+        'reg\s+add[^\r\n]*SpynetReporting',
+        'reg\s+add[^\r\n]*SubmitSamplesConsent',
+        'reg\s+add[^\r\n]*NoAutoUpdate',
+        'reg\s+add[^\r\n]*DisableWindowsUpdateAccess',
+        'rd\s+/s\s+/q[^\r\n]*EdgeWebView'
+    )
+    foreach ($pat in $forbiddenPatterns) {
+        if ($cmdText -match $pat) {
+            throw "Verbotener Eintrag in SetupComplete.cmd gefunden ($pat)"
+        }
+    }
+    Write-Host "PASS: SetupComplete.cmd und Offline-Hardening-Spezifikation (Defender/Updates AN, Edge RAUS) verifiziert." -ForegroundColor Green
     exit 0
 }
 
@@ -76,11 +111,26 @@ if ($LASTEXITCODE -ne 0) { reg.exe unload $sysKey | Out-Null; throw "reg load SO
 if ($LASTEXITCODE -ne 0) { reg.exe unload $softKey | Out-Null; reg.exe unload $sysKey | Out-Null; throw "reg load NTUSER.DAT fehlgeschlagen" }
 
 try {
-    # 1. Dienste deaktivieren (Start = 4): Defender, WSearch, Telemetrie, EdgeUpdate
+    # 1. Windows Defender & Windows Update Dienste auf Standard-Starttyp sicherstellen
+    $standardServices = @{
+        "WinDefend"             = 2
+        "WdNisSvc"              = 3
+        "SecurityHealthService" = 3
+        "WdFilter"              = 0
+        "WdNisDrv"              = 3
+        "wuauserv"              = 3
+        "UsoSvc"                = 2
+        "BITS"                  = 3
+    }
+    foreach ($svc in $standardServices.Keys) {
+        $svcPath = "HKLM:\MINE10_SYS\ControlSet001\Services\$svc"
+        if (Test-Path $svcPath) {
+            Set-OfflineDword -RegPath $svcPath -Name "Start" -Value $standardServices[$svc]
+        }
+    }
+
+    # 2. Telemetrie, WSearch und EdgeUpdate Dienste deaktivieren (Start = 4)
     $disabledServices = @(
-        "WinDefend",
-        "WdNisSvc",
-        "SecurityHealthService",
         "WSearch",
         "DiagTrack",
         "dmwappushservice",
@@ -94,10 +144,55 @@ try {
         }
     }
 
-    # 2. SOFTWARE Policies (Edge, Datenschutz, Cortana/WebSearch, Hintergrund-Apps, Defender Zero-Ping)
+    # 3. Defender-Deaktivierung & Spynet-Blockade entfernen (Standard-Schutz aktiv)
+    $defPolKey = "HKLM:\MINE10_SOFT\Policies\Microsoft\Windows Defender"
+    Remove-OfflineValue -RegPath $defPolKey -Name "DisableAntiSpyware"
+    Remove-OfflineValue -RegPath $defPolKey -Name "DisableRoutinelyTakingAction"
+    $spynetPolKey = "$defPolKey\Spynet"
+    if (Test-Path $spynetPolKey) {
+        Remove-Item -Path $spynetPolKey -Recurse -Force
+    }
+    if (Test-Path $defPolKey) {
+        $remProps = (Get-Item $defPolKey).Property
+        $remSub = Get-ChildItem $defPolKey -ErrorAction SilentlyContinue
+        if ((-not $remProps -or $remProps.Count -eq 0) -and (-not $remSub)) {
+            Remove-Item -Path $defPolKey -Force
+        }
+    }
+    Remove-OfflineValue -RegPath "HKLM:\MINE10_SOFT\Microsoft\Windows Defender" -Name "DisableAntiSpyware"
+
+    # Eventuelle Windows-Update-Sperren in Policies entfernen
+    $wuPolKey = "HKLM:\MINE10_SOFT\Policies\Microsoft\Windows\WindowsUpdate"
+    Remove-OfflineValue -RegPath $wuPolKey -Name "DisableWindowsUpdateAccess"
+    Remove-OfflineValue -RegPath $wuPolKey -Name "DoNotConnectToWindowsUpdateInternetLocations"
+    Remove-OfflineValue -RegPath "$wuPolKey\AU" -Name "NoAutoUpdate"
+
+    # 4. Edge-Reinstallationssperre & Edge/EdgeUpdate-Registry-Reste bereinigen (WebView2 bleibt unberuehrt!)
     Set-OfflineDword -RegPath "HKLM:\MINE10_SOFT\Policies\Microsoft\EdgeUpdate" -Name "DoNotUpdateToEdgeWithChromium" -Value 1
     Set-OfflineDword -RegPath "HKLM:\MINE10_SOFT\Policies\Microsoft\EdgeUpdate" -Name "UpdateDefault" -Value 0
 
+    $edgeRegCleanupKeys = @(
+        "HKLM:\MINE10_SOFT\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge",
+        "HKLM:\MINE10_SOFT\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge Update",
+        "HKLM:\MINE10_SOFT\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge",
+        "HKLM:\MINE10_SOFT\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge Update",
+        "HKLM:\MINE10_SOFT\WOW6432Node\Microsoft\EdgeUpdate\Clients\{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}",
+        "HKLM:\MINE10_SOFT\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3C4FE00-EFD5-403B-9569-398A20F1BA4A}"
+    )
+    foreach ($ek in $edgeRegCleanupKeys) {
+        if (Test-Path $ek) {
+            Remove-Item -Path $ek -Recurse -Force
+        }
+    }
+
+    $taskTreeRoot = "HKLM:\MINE10_SOFT\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tree"
+    if (Test-Path $taskTreeRoot) {
+        Get-ChildItem -Path $taskTreeRoot -ErrorAction SilentlyContinue |
+            Where-Object { $_.PSChildName -like "MicrosoftEdgeUpdate*" } |
+            ForEach-Object { Remove-Item -Path $_.PSPath -Recurse -Force }
+    }
+
+    # 5. Datenschutz-, Cortana-/WebSearch-, Hintergrund-App- und P2P-Policies beibehalten
     Set-OfflineDword -RegPath "HKLM:\MINE10_SOFT\Policies\Microsoft\Windows\AdvertisingInfo" -Name "DisabledByGroupPolicy" -Value 1
     Set-OfflineDword -RegPath "HKLM:\MINE10_SOFT\Policies\Microsoft\Windows\Windows Search" -Name "AllowCortana" -Value 0
     Set-OfflineDword -RegPath "HKLM:\MINE10_SOFT\Policies\Microsoft\Windows\Windows Search" -Name "DisableWebSearch" -Value 1
@@ -107,12 +202,7 @@ try {
     Set-OfflineDword -RegPath "HKLM:\MINE10_SOFT\Policies\Microsoft\Windows\DeliveryOptimization" -Name "DODownloadMode" -Value 0
     Set-OfflineDword -RegPath "HKLM:\MINE10_SOFT\Policies\Microsoft\Windows\DataCollection" -Name "AllowTelemetry" -Value 0
 
-    # Windows Defender bleibt deaktiviert (ohne Spynet-/Cloud-Pings)
-    Set-OfflineDword -RegPath "HKLM:\MINE10_SOFT\Policies\Microsoft\Windows Defender" -Name "DisableAntiSpyware" -Value 1
-    Set-OfflineDword -RegPath "HKLM:\MINE10_SOFT\Policies\Microsoft\Windows Defender\Spynet" -Name "SpynetReporting" -Value 0
-    Set-OfflineDword -RegPath "HKLM:\MINE10_SOFT\Policies\Microsoft\Windows Defender\Spynet" -Name "SubmitSamplesConsent" -Value 2
-
-    # 3. Default User (NTUSER.DAT) fuer neue Benutzerkonten
+    # 6. Default User (NTUSER.DAT) fuer neue Benutzerkonten
     Set-OfflineDword -RegPath "HKLM:\MINE10_DEF\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications" -Name "GlobalUserDisabled" -Value 1
     Set-OfflineDword -RegPath "HKLM:\MINE10_DEF\Software\Microsoft\Windows\CurrentVersion\Search" -Name "BingSearchEnabled" -Value 0
     Set-OfflineDword -RegPath "HKLM:\MINE10_DEF\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo" -Name "Enabled" -Value 0
@@ -127,15 +217,57 @@ try {
     & reg.exe unload $sysKey | Out-Null
 }
 
-# 4. SetupComplete.cmd in $OEM$ ablegen (falls BuildDir uebergeben)
+# 7. Offline Edge & EdgeUpdate Ordner/Tasks/Verknuepfungen entfernen (EdgeWebView bleibt unberuehrt!)
+$edgeFolders = @(
+    "Program Files (x86)\Microsoft\Edge",
+    "Program Files (x86)\Microsoft\EdgeCore",
+    "Program Files (x86)\Microsoft\EdgeUpdate",
+    "Program Files\Microsoft\Edge",
+    "Program Files\Microsoft\EdgeCore",
+    "Program Files\Microsoft\EdgeUpdate"
+)
+foreach ($rel in $edgeFolders) {
+    $fp = Join-Path $MountDir $rel
+    if (Test-Path -LiteralPath $fp) {
+        Remove-Item -LiteralPath $fp -Recurse -Force
+    }
+}
+
+$tasksDir = Join-Path $MountDir "Windows\System32\Tasks"
+if (Test-Path $tasksDir) {
+    Get-ChildItem -Path $tasksDir -Recurse -File -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -like "MicrosoftEdgeUpdate*" } |
+        ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force }
+}
+
+foreach ($lnkRoot in @(
+    (Join-Path $MountDir "ProgramData\Microsoft\Windows\Start Menu"),
+    (Join-Path $MountDir "Users")
+)) {
+    if (Test-Path $lnkRoot) {
+        Get-ChildItem -Path $lnkRoot -Recurse -Filter "*Microsoft Edge*.lnk" -Force -ErrorAction SilentlyContinue |
+            ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force }
+    }
+}
+
+# 8. hosts-Datei pruefen (keine Blockade von Windows Update / Defender Signaturen)
+$hostsPath = Join-Path $MountDir "Windows\System32\drivers\etc\hosts"
+if (Test-Path $hostsPath) {
+    $hostsText = Get-Content -Path $hostsPath -Raw
+    if ($hostsText -match '(windowsupdate\.|update\.microsoft\.com|definitionupdates\.microsoft\.com|wdcp\.microsoft\.com|delivery\.mp\.microsoft\.com)') {
+        throw "hosts enthaelt unerwuenschte Update-/Defender-Blockade!"
+    }
+}
+
+# 9. SetupComplete.cmd in $OEM$ ablegen (falls BuildDir uebergeben)
 if ($BuildDir) {
     if (-not (Test-Path $SetupCompleteSource)) {
         throw "SetupComplete.cmd nicht gefunden: $SetupCompleteSource"
     }
-    $targetScriptsDir = Join-Path $BuildDir "sources\`$OEM`$\`$`$\Setup\Scripts"
+    $targetScriptsDir = Join-Path $BuildDir 'sources\$OEM$\$$\Setup\Scripts'
     New-Item -ItemType Directory -Path $targetScriptsDir -Force | Out-Null
     Copy-Item -Path $SetupCompleteSource -Destination (Join-Path $targetScriptsDir "SetupComplete.cmd") -Force
 }
 
-Write-Host "PASS: Offline-Hardening erfolgreich auf $MountDir angewendet." -ForegroundColor Green
+Write-Host "PASS: Alltagstaugliches Offline-Hardening (Defender/Updates AN, Edge RAUS) auf $MountDir angewendet." -ForegroundColor Green
 exit 0
