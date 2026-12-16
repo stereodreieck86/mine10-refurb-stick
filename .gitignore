@@ -12,6 +12,7 @@
 *.msix
 *.appx
 *.appxbundle
+*.xpi
 *.cab
 *.zip
 *.7z

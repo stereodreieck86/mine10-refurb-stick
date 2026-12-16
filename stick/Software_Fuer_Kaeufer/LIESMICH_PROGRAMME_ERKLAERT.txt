@@ -1,0 +1,397 @@
+===============================================================================
+  WILLKOMMEN & ANLEITUNG: IHRE SOFTWARE-SAMMLUNG FÜR DIESEN LAPTOP
+===============================================================================
+
+Hallo und herzlichen Glückwunsch zu Ihrem aufbereiteten Laptop!
+
+In diesem Ordner ("Software_Fuer_Kaeufer") finden Sie eine sorgfältig zusammengestellte
+Auswahl an nützlichen, kostenlosen, werbefreien und datenschutzfreundlichen Programmen.
+
+WICHTIGER HINWEIS:
+Sie müssen (und sollten) NICHT alle diese Programme installieren! Die Sammlung dient als
+Vorratsschrank. Suchen Sie sich einfach genau die Programme heraus, die Sie für Ihren
+Alltag benötigen.
+
+-------------------------------------------------------------------------------
+WIE INSTALLIERE ODER NUTZE ICH EIN PROGRAMM?
+-------------------------------------------------------------------------------
+1. Installations-Dateien (.exe oder .msi):
+   Machen Sie einen Doppelklick auf die Datei. Das Installationsprogramm startet und
+   führt Sie durch die Einrichtung.
+
+2. Portable Programme (.zip oder .7z):
+   Klicken Sie mit der rechten Maustaste auf die Datei und wählen Sie "Alle entpacken...".
+   Danach können Sie das Programm direkt aus dem entpackten Ordner per Doppelklick starten,
+   ohne es fest auf dem Computer zu installieren.
+
+-------------------------------------------------------------------------------
+EMPFOHLENE GRUNDAUSSTATTUNG (Das braucht fast jeder):
+-------------------------------------------------------------------------------
+- Internet-Browser: Firefox oder LibreWolf
+- Büroarbeiten: LibreOffice (Schreiben, Tabellen, Präsentationen)
+- Dokumente & PDF: SumatraPDF (zum schnellen Lesen) oder PDF Arranger / PDF24
+- Filme & Musik: MPC-HC oder VLC Media Player
+- Packprogramm: 7-Zip (zum Entpacken von ZIP-, 7z- und RAR-Dateien)
+
+
+===============================================================================
+ÜBERSICHT ALLER ENTHALTENEN PROGRAMME (NACH ORDNERN SORTIERT)
+===============================================================================
+
+-------------------------------------------------------------------------------
+01_Internet_Browser (Programme zum Surfen im Internet)
+-------------------------------------------------------------------------------
+
+[Datei: Firefox_Setup_135.0_x64_de.exe]
+- Was ist das?
+  Der weltweit beliebte und unabhängige Web-Browser von Mozilla.
+- Was kann man damit machen?
+  Webseiten aufrufen, Videos anschauen, Online-Banking nutzen und Lesezeichen speichern.
+- Wieso ist das wichtig / für wen gedacht?
+  Hervorragender Schutz Ihrer Privatsphäre, blockiert Verfolgung im Netz und läuft extrem stabil.
+
+[Datei: BraveBrowserStandaloneSetup_x64.exe]
+- Was ist das?
+  Ein sehr schneller, moderner Internet-Browser mit eingebautem Werbeblocker.
+- Was kann man damit machen?
+  Im Internet surfen, ohne von nervigen Werbebanner-Fluten und Videoschaltflächen belästigt zu werden.
+- Wieso ist das wichtig / für wen gedacht?
+  Ideal für alle, die eine maximale Ladegeschwindigkeit von Webseiten und automatische Werbefreiheit wünschen.
+
+[Datei: LibreWolf_135.0_Setup_x64.exe]
+- Was ist das?
+  Eine speziell auf maximalen Datenschutz und Anonymität getrimmte Version von Firefox.
+- Was kann man damit machen?
+  Absolut privates Surfen ohne jegliche Datenübertragung an Hintergrundserver.
+- Wieso ist das wichtig / für wen gedacht?
+  Für besonders datenschutzbewusste Nutzer, die keinerlei Telemetrie wünschen.
+
+
+-------------------------------------------------------------------------------
+02_Office_PDF (Schreiben, Rechnen, Dokumente & PDF-Dateien)
+-------------------------------------------------------------------------------
+
+[Datei: LibreOffice_25.8.7_Win_x86-64.msi]
+- Was ist das?
+  Ein vollständiges, kostenloses Büro-Paket (die beste freie Alternative zu Microsoft Office).
+- Was kann man damit machen?
+  Briefe schreiben (Writer), Tabellen kalkulieren (Calc) und Präsentationen erstellen (Impress). Kann alle Word- und Excel-Dateien öffnen und speichern.
+- Wieso ist das wichtig / für wen gedacht?
+  Unverzichtbar für Schul-, Büro- und Alltagsarbeiten – komplett kostenfrei und ohne Abo-Zwang!
+
+[Datei: SumatraPDF-3.5.2-64-install.exe]
+- Was ist das?
+  Ein extrem leichtgewichtiger und blitzschneller Betrachter für PDF-Dateien und E-Books.
+- Was kann man damit machen?
+  PDF-Dokumente, Anleitungen oder E-Books sofort ohne Wartezeit öffnen und lesen.
+- Wieso ist das wichtig / für wen gedacht?
+  Gegenüber dem schweren Adobe Reader startet SumatraPDF in einer Millisekunde und verbraucht fast keinen Arbeitsspeicher.
+
+[Datei: pdfarranger-1.14.0-windows-portable.zip]
+- Was ist das?
+  Ein kleines Werkzeug zum Bearbeiten, Zusammenfügen und Sortieren von PDF-Seiten.
+- Was kann man damit machen?
+  Einzelne Seiten aus einer PDF löschen, zwei PDFs zu einer Datei zusammenfügen oder Seiten drehen.
+- Wieso ist das wichtig / für wen gedacht?
+  Perfekt für den Alltag, wenn man eingescannte Dokumente oder Unterlagen schnell neu ordnen muss.
+
+[Datei: pdf24-creator-11.20.0-x64.exe]
+- Was ist das?
+  Das Schweizer Taschenmesser für alle Aufgaben rund um PDF-Dateien.
+- Was kann man damit machen?
+  PDFs erstellen, umwandeln, verkleinern, schützen, unterschreiben oder als virtueller Drucker nutzen.
+- Wieso ist das wichtig / für wen gedacht?
+  Sehr vielseitig und ideal für Büro- und Verwaltungsaufgaben.
+
+
+-------------------------------------------------------------------------------
+03_Grafik_Foto (Bilder ansehen, bearbeiten und Screenshots erstellen)
+-------------------------------------------------------------------------------
+
+[Datei: paint.net.5.2.1.install.x64.zip]
+- Was ist das?
+  Ein leistungsfähiges, aber leicht bedienbares Bildbearbeitungsprogramm.
+- Was kann man damit machen?
+  Fotos zuschneiden, rote Augen korrigieren, Farben anpassen, Texte in Bilder einfügen oder zeichnen.
+- Wieso ist das wichtig / für wen gedacht?
+  Deutlich mächtiger als das Standard-Paint von Windows, aber viel einfacher zu erlernen als komplizierte Profi-Software.
+
+[Datei: gimp-2.10.38-setup-x64.exe]
+- Was ist das?
+  Das bekannteste professionelle Bildbearbeitungsprogramm der Open-Source-Welt (Alternative zu Adobe Photoshop).
+- Was kann man damit machen?
+  Komplexe Fotoretusche, Bildmontagen, Grafikdesign und Arbeiten mit vielen Ebenen und Filtern.
+- Wieso ist das wichtig / für wen gedacht?
+  Für Hobby-Fotografen und Grafiker, die Profi-Werkzeuge ohne monatliche Abogebühren suchen.
+
+[Datei: ShareX-22.5.0-setup-x64.exe]
+- Was ist das?
+  Ein genialer Helfer für Bildschirmfotos (Screenshots) und Bildschirmaufnahmen.
+- Was kann man damit machen?
+  Ausschnitte vom Bildschirm mit Pfeilen oder Texten markieren und sofort speichern oder teilen.
+- Wieso ist das wichtig / für wen gedacht?
+  Ideal, wenn man schnell jemandem etwas auf dem Bildschirm zeigen oder erklären möchte.
+
+
+-------------------------------------------------------------------------------
+04_Entwicklung_Editoren (Texteditoren & Werkzeuge für Programmierer)
+-------------------------------------------------------------------------------
+
+[Datei: npp.8.7.7.Installer.x64.exe]
+- Was ist das?
+  Ein erweiterter Text-Editor (Notepad++), der viel mehr kann als der einfache Windows-Editor.
+- Was kann man damit machen?
+  Notizen schreiben, Konfigurationsdateien bearbeiten, Skripte lesen und Textmuster suchen.
+- Wieso ist das wichtig / für wen gedacht?
+  Startet blitzschnell, merkt sich ungespeicherte Notizen automatisch und ist bei IT-Kennern sehr beliebt.
+
+[Datei: VSCodium-win32-x64-1.143.17232.zip]
+- Was ist das?
+  Eine quelloffene Entwicklungsumgebung für Programmierer (100% telemetriefreie Version von VS Code).
+- Was kann man damit machen?
+  Quellcode schreiben, Fehler suchen und Softwareprojekte verwalten.
+- Wieso ist das wichtig / für wen gedacht?
+  HINWEIS: Nur für Softwareentwickler, Schüler/Studenten oder Interessierte gedacht! Normale Nutzer benötigen dies nicht.
+
+[Datei: android-studio-2024.2.1.12-windows.exe]
+- Was ist das?
+  Die offizielle Entwicklungsumgebung zur Erstellung von Android-Apps.
+- Was kann man damit machen?
+  Android-Anwendungen programmieren, testen und auf Smartphones installieren.
+- Wieso ist das wichtig / für wen gedacht?
+  HINWEIS: Reines Spezialwerkzeug für App-Entwickler. Für normale Alltagskäufer nicht erforderlich.
+
+
+-------------------------------------------------------------------------------
+05_Audio_Video (Musik abspielen, Filme schauen & Tonbearbeitung)
+-------------------------------------------------------------------------------
+
+[Datei: vlc-3.0.21-win64.exe]
+- Was ist das?
+  Der bekannteste Medien-Player der Welt.
+- Was kann man damit machen?
+  Jedes beliebige Video- oder Musikformat abspielen (MP4, MKV, AVI, MP3 etc.) – ganz ohne Zusatzpakete.
+- Wieso ist das wichtig / für wen gedacht?
+  Ein absolutes Muss auf jedem Computer – spielt einfach alles ab, zuverlässig und werbefrei.
+
+[Datei: MPC-HC.2.8.6.x64.exe]
+- Was ist das?
+  Ein extrem ressourcenschonender Videoplayer im klassischen Look.
+- Was kann man damit machen?
+  Filme und Videos ruckelfrei abspielen, selbst auf älterer Hardware.
+- Wieso ist das wichtig / für wen gedacht?
+  Spart Akku und Arbeitsspeicher, perfekt für Laptops.
+
+[Datei: tenacity-win-1.3.5-x86_64.exe]
+- Was ist das?
+  Ein freier, quelloffener Audio-Editor (datenschutzfreundliche Abspaltung von Audacity ohne Telemetrie).
+- Was kann man damit machen?
+  Sprache und Musik aufnehmen, schneiden, entrauschen und als WAV/MP3/FLAC exportieren.
+- Wieso ist das wichtig / für wen gedacht?
+  Bietet denselben Funktionsumfang wie Audacity, verzichtet aber konsequent auf Hintergrund-Datensammlung.
+
+
+-------------------------------------------------------------------------------
+06_Messenger (Nachrichten & Dateien austauschen)
+-------------------------------------------------------------------------------
+
+[Datei: signal-desktop-win-7.46.0.exe]
+- Was ist das?
+  Die Computer-App für den sichersten und datenschutzfreundlichsten Messenger Signal.
+- Was kann man damit machen?
+  Ende-zu-Ende-verschlüsselte Nachrichten, Fotos und Dokumente direkt vom Laptop aus verschicken.
+- Wieso ist das wichtig / für wen gedacht?
+  Empfohlen von IT-Sicherheitsexperten – keinerlei Werbung oder Datenverkauf.
+
+[Datei: td-portable-win-x64-7.5.3.zip]
+- Was ist das?
+  Telegram Messenger als tragbare Version ohne feste Installation.
+- Was kann man damit machen?
+  In Kanälen lesen, Nachrichten schreiben und große Dateien austauschen.
+- Wieso ist das wichtig / für wen gedacht?
+  Praktisch für Telegram-Nutzer, läuft direkt aus dem Entpackungsordner.
+
+[Datei: LocalSend-1.19.1-windows-x86-64.exe]
+- Was ist das?
+  Ein genialer Helfer zum kabellosen Übertragen von Dateien im eigenen WLAN (wie AirDrop).
+- Was kann man damit machen?
+  Fotos oder Dateien direkt vom Smartphone auf den Laptop schicken, ohne Kabel und ohne Internet!
+- Wieso ist das wichtig / für wen gedacht?
+  Super praktisch für den schnellen Datenaustausch zu Hause im Heimnetzwerk.
+
+
+-------------------------------------------------------------------------------
+07_E-Mail (E-Mails verwalten und schreiben)
+-------------------------------------------------------------------------------
+
+[Datei: Thunderbird_Setup_135.0_x64_de.exe]
+- Was ist das?
+  Das bekannte, freie E-Mail-Programm von Mozilla.
+- Was kann man damit machen?
+  Mehrere E-Mail-Konten verwalten, Kalender nutzen und Adressbücher pflegen.
+- Wieso ist das wichtig / für wen gedacht?
+  Hervorragender Spam-Filter und Unabhängigkeit von Webbrowser-Oberflächen.
+
+[Datei: betterbird-153.9.0esr-bb15.de.win64.installer.exe]
+- Was ist das?
+  Eine weiterentwickelte, beschleunigte und optimierte Version von Thunderbird.
+- Was kann man damit machen?
+  E-Mails noch übersichtlicher und schneller verwalten (mit erweiterter Mehrebenen-Ansicht).
+- Wieso ist das wichtig / für wen gedacht?
+  Für Power-User, die viele E-Mails bearbeiten und eine verbesserte Ansicht wünschen.
+
+
+-------------------------------------------------------------------------------
+08_System_Hardware_Diagnose (Geräte-Infos, Speicherplatz & Aufräumen)
+-------------------------------------------------------------------------------
+
+[Datei: LibreHardwareMonitor.zip]
+- Was ist das?
+  Ein kleines Diagnose-Werkzeug für die Hardware Ihres Laptops.
+- Was kann man damit machen?
+  Temperaturen von Prozessor und Grafikkarte, Lüftergeschwindigkeiten und Auslastung anzeigen.
+- Wieso ist das wichtig / für wen gedacht?
+  Ideal, um zu prüfen, ob der Laptop kühl und leise läuft.
+
+[Datei: CrystalDiskInfo9_9_5.zip]
+- Was ist das?
+  Ein bekanntes, quelloffenes Diagnose-Programm für Festplatten und SSDs (Standard-Edition ohne Werbung).
+- Was kann man damit machen?
+  Den Gesundheitszustand („SMART-Werte“), die verbleibende Lebensdauer, Betriebsstunden und Temperatur der verbauten SSD prüfen.
+- Wieso ist das wichtig / für wen gedacht?
+  Sehr nützlich, um bei einem Laptop jederzeit sicher zu prüfen, ob die SSD gesund und fehlerfrei arbeitet.
+
+[Datei: wiztree_4_30_portable.zip]
+- Was ist das?
+  Ein sauschnelles Analyseprogramm für Ihre Festplatte.
+- Was kann man damit machen?
+  Innerhalb einer Sekunde grafisch anzeigen lassen, welche Dateien oder Ordner am meisten Speicherplatz verbrauchen.
+- Wieso ist das wichtig / für wen gedacht?
+  Perfekt, um Speicherfresser aufzuspüren und wieder Platz auf der Festplatte zu schaffen.
+
+[Datei: BCUninstaller_6.3.0_portable.7z]
+- Was ist das?
+  Ein gründliches Aufräumprogramm ("Bulk Crap Uninstaller") zum sauberen Deinstallieren von Programmen.
+- Was kann man damit machen?
+  Unerwünschte Programme restlos entfernen inklusive verwaister Ordner und Registrierungseinträge.
+- Wieso ist das wichtig / für wen gedacht?
+  Hält das System dauerhaft sauber und verhindert Datenmüll.
+
+[Datei: geek_portable.zip]
+- Was ist das?
+  Ein extrem kompaktes, schnelles Werkzeug zum Entfernen von Programmen.
+- Was kann man damit machen?
+  Programme per Doppelklick blitzschnell deinstallieren und Überreste löschen.
+- Wieso ist das wichtig / für wen gedacht?
+  Sehr einfach zu bedienen und sofort startklar.
+
+
+-------------------------------------------------------------------------------
+09_Packprogramm_Sicherheit (Sicherheit, Passwörter & Dateien entpacken)
+-------------------------------------------------------------------------------
+
+[Datei: 7z2409-x64.exe]
+- Was ist das?
+  Das wohl wichtigste Packprogramm für Windows.
+- Was kann man damit machen?
+  ZIP-, RAR-, 7z- und viele andere Archivdateien entpacken oder Dateien platzsparend komprimieren.
+- Wieso ist das wichtig / für wen gedacht?
+  Ein unverzichtbares Basis-Werkzeug – schlank, ohne Werbung und völlig kostenlos.
+
+[Datei: KeePassXC-2.8.0-x64.msi]
+- Was ist das?
+  Ein hochsicherer, lokaler Passwort-Manager.
+- Was kann man damit machen?
+  Alle Ihre Passwörter verschlüsselt auf dem eigenen Computer speichern und sichere Passwörter generieren.
+- Wieso ist das wichtig / für wen gedacht?
+  Ihre Passwörter liegen nicht in fremden Cloud-Mächten, sondern bleiben 100% unter Ihrer Kontrolle.
+
+[Datei: Everything-1.4.1.1026.x64-Setup.exe]
+- Was ist das?
+  Eine blitzschnelle Suchfunktion für Ihren Computer.
+- Was kann man damit machen?
+  Gesuchte Dateien auf der Festplatte in ECHTZEIT während des Tippens finden.
+- Wieso ist das wichtig / für wen gedacht?
+  Tausendmal schneller als die eingebaute Windows-Suche – wer es einmal genutzt hat, möchte nie wieder darauf verzichten.
+
+
+-------------------------------------------------------------------------------
+10_Lokale_KI (Künstliche Intelligenz direkt auf Ihrem Laptop)
+-------------------------------------------------------------------------------
+
+[Datei: gpt4all-installer-win64.exe]
+- Was ist das?
+  Ein Programm zur Nutzung von Künstlicher Intelligenz (KI / Sprachmodellen) komplett offline.
+- Was kann man damit machen?
+  Mit einer KI chatten, Texte zusammenfassen oder Fragen stellen – ganz ohne Internetverbindung (nach Herunterladen eines Modells)!
+- Wieso ist das wichtig / für wen gedacht?
+  HINWEIS: Für KI-Interessierte. Höchster Datenschutz, da Ihre Eingaben niemals das Gerät verlassen und keine Registrierung nötig ist.
+
+[Datei: koboldcpp_x64.exe]
+- Was ist das?
+  Ein sehr schnelles, leichtes Programm zum Ausführen lokaler KI-Modelle.
+- Was kann man damit machen?
+  Eigene KI-Sprachmodelle (GGUF) lokal auf dem Laptop starten und nutzen.
+- Wieso ist das wichtig / für wen gedacht?
+  HINWEIS: Für fortgeschrittene Interessierte. Extrem schlank und ohne Cloud.
+
+
+-------------------------------------------------------------------------------
+11_Profi_Datenschutz_Hardening (Optionale Profi-Werkzeuge & System-Härtung)
+-------------------------------------------------------------------------------
+WICHTIGER HINWEIS:
+Nur für erfahrene Nutzer / Datenschutz-Profis – im Normalbetrieb schützt dich bereits
+der eingebaute Windows Defender.
+
+[Datei: simplewall-3.9.2.1-setup.exe]
+- Was ist das?
+  Eine extrem schlanke Open-Source-Firewall (Windows Filtering Platform) für ausgehende Verbindungen.
+- Was kann man damit machen?
+  Jede einzelne Anwendung explizit freigeben oder blockieren, bevor sie eine Internetverbindung aufbaut.
+- Wieso ist das wichtig / für wen gedacht?
+  Nur für erfahrene Nutzer / Datenschutz-Profis – erfordert manuelle Freigabe neuer Programme beim ersten Start.
+
+[Datei: uBlock0_1.77.4.firefox.signed.xpi]
+- Was ist das?
+  Der bekannte, offizielle und signierte Werbe- und Tracker-Blocker uBlock Origin für Firefox/LibreWolf.
+- Was kann man damit machen?
+  Offline installieren (Datei einfach per Drag & Drop in das offene Firefox-Fenster ziehen oder über Add-ons laden).
+- Wieso ist das wichtig / für wen gedacht?
+  Blockiert Werbung, Tracker und bösartige Domains sofort nach der Browser-Einrichtung.
+
+[Datei: 01_Dateiendungen_Haerten.cmd]
+- Was ist das?
+  Härtungs-Skript (als Administrator ausführen), das gefährliche Skript-Endungen (.vbs, .vbe, .js, .jse, .wsf, .wsh, .hta) mit notepad.exe verknüpft.
+- Was kann man damit machen?
+  Verhindert, dass versehentlich per Doppelklick gestartete Skript-Anhänge über den Windows Script Host ausgeführt werden.
+- Wieso ist das wichtig / für wen gedacht?
+  Nur für erfahrene Nutzer / Datenschutz-Profis – zum Zurücksetzen liegt 01_Undo_Dateiendungen.cmd direkt daneben.
+
+[Datei: 01_Undo_Dateiendungen.cmd]
+- Was ist das?
+  Gegenstück (Undo-Skript) zu 01_Dateiendungen_Haerten.cmd.
+- Was kann man damit machen?
+  Stellt per Rechtsklick -> "Als Administrator ausführen" die Windows-Standardverknüpfungen für .vbs, .vbe, .js, .jse, .wsf, .wsh und .hta wieder her.
+- Wieso ist das wichtig / für wen gedacht?
+  Falls Programme oder eigene Skripte wieder direkt per Doppelklick über WScript/mshta starten sollen.
+
+[Datei: 02_Defender_Profi_Modus.ps1]
+- Was ist das?
+  Interaktives PowerShell-Skript für Profis (Option A: Defender lokal ohne Cloud/Uploads; Option B: Defender komplett aus).
+- Was kann man damit machen?
+  Zwischen rein lokalem Defender (SpynetReporting=0, SubmitSamplesConsent=2) und kompletter Deaktivierung (Start=4 + DisableAntiSpyware=1) wählen.
+- Wieso ist das wichtig / für wen gedacht?
+  Nur für erfahrene Nutzer / Datenschutz-Profis – im Normalbetrieb schützt dich bereits der eingebaute Windows Defender.
+
+[Datei: 02_Undo_Defender_Standard.ps1]
+- Was ist das?
+  Wiederherstellungs-Skript (Undo) für den Windows Defender.
+- Was kann man damit machen?
+  Entfernt die Defender-Einschränkungen aus 02_Defender_Profi_Modus.ps1 und aktiviert wieder den vollen Standard-Schutz.
+- Wieso ist das wichtig / für wen gedacht?
+  Bringt das System jederzeit sauber zurück in den alltagstauglichen Standardzustand.
+
+
+===============================================================================
+Viel Freude mit Ihrem frisch eingerichteten Laptop!
+===============================================================================
